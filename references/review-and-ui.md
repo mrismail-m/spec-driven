@@ -2,7 +2,7 @@
 
 ## Batch 1: Parallel Auditors (subagents when available)
 
-Each auditor reads `.groot/decisions.md`, the active `.groot/specs/<feature>/` docs, and modified files, returning:
+Each auditor reads `.specs/decisions.md`, the active `.specs/<feature>/` docs, and modified files, returning:
 `**[Severity: Critical|High|Medium|Low]** | File:Line | Rule Violated | Issue | Concrete Fix`
 
 ### 1. API Security Auditor (`roadmap.sh/api-security-best-practices`)
@@ -23,7 +23,7 @@ Each auditor reads `.groot/decisions.md`, the active `.groot/specs/<feature>/` d
 - **Media & Fonts:** Modern image formats, explicit `width`/`height` (prevent CLS), lazy-loading offscreen images, no Base64 bloat; WOFF2 fonts with `preconnect`, font budget <300 KB, no FOIT.
 
 ### 4. Code Review & Simplicity Auditor (`roadmap.sh/code-review-best-practices` + `ponytail`)
-- **Definition of Done:** All `tasks.md` acceptance criteria and tests pass; matches `.groot/decisions.md` and `AGENTS.md`.
+- **Definition of Done:** All `tasks.md` acceptance criteria and tests pass; matches `.specs/decisions.md` and `AGENTS.md`.
 - **Automation & Style:** Linters, typecheck (`strict: true`), and style guide pass cleanly with no `any` or `console.log`.
 - **Ponytail Simplicity:** Smallest complete change; no duplicated logic, premature abstractions, or speculative "for later" code; edge cases and error handling preserved.
 

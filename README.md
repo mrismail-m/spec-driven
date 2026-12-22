@@ -40,16 +40,17 @@ Expect questions about who can export orders and which fields they can see. Once
 
 ```text
 AGENTS.md                       Project instructions for future sessions
-.groot/
+.specs/
 ├── decisions.md                Accepted choices and their rationale
-└── specs/
-    └── export-orders/
-        ├── requirements.md     Numbered acceptance criteria
-        ├── design.md           Interfaces, data flow and test strategy
-        └── tasks.md            Checklist linked to the criteria
+└── export-orders/
+    ├── requirements.md     Numbered acceptance criteria
+    ├── design.md           Interfaces, data flow and test strategy
+    └── tasks.md            Checklist linked to the criteria
 ```
 
 The skill adds guidance to an existing `AGENTS.md` or creates one. UI projects also use a root `DESIGN.md`. These planning files can change before you approve implementation.
+
+Existing projects can keep the decision log and feature folders named in their project instructions. New projects use the layout above.
 
 ## From request to review
 

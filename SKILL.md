@@ -1,8 +1,8 @@
 ---
 name: spec-driven
 description: >-
-  Spec-driven software engineering workflow with persistent decisions (.groot/decisions.md),
-  GitHub reference research, Agile vertical-slice specs (.groot/specs/feature/{requirements,design,tasks}.md),
+  Spec-driven software engineering workflow with persistent decisions (.specs/decisions.md),
+  GitHub reference research, Agile vertical-slice specs (.specs/feature/{requirements,design,tasks}.md),
   auto-scaffolded AGENTS.md, TDD execution with Ponytail coding discipline, efficient Git/GitHub
   branching, and a two-batch audit-then-fix review pipeline.
 ---
@@ -16,13 +16,11 @@ Follow these five gated phases in order. Never skip a user-approval gate.
 
 ## Phase 0: Bootstrap Workspace
 
-1. Check if `AGENTS.md` exists in the project root.
-   - If missing, create `AGENTS.md` using [templates.md](./references/templates.md).
-   - If present but lacking the `.groot/` section, append the `.groot/` section so future agents read `.groot/decisions.md` and `.groot/specs/` before editing code.
-2. Ensure `.groot/decisions.md` and `.groot/specs/` exist (create `.groot/decisions.md` from template if missing).
+1. Read `AGENTS.md` and check for an existing decision log and feature specs. If the project already defines their locations, use those paths throughout this workflow and adapt the templates accordingly. If locations conflict, ask before creating or moving files.
+2. For new projects, create `.specs/decisions.md` from [templates.md](./references/templates.md) and store each feature in `.specs/<feature>/`. Create `AGENTS.md` if missing, or append the template’s Source of Truth section only if equivalent guidance is absent. Preserve existing content.
 3. If the project includes UI and `DESIGN.md` does not exist at the repo root, use `design-md` if available or agree on design tokens and layout rules with the user and record them in `DESIGN.md` before designing or building UI specs.
 
-## Phase 1: Discovery, GitHub Research & Decisions (`.groot/decisions.md`)
+## Phase 1: Discovery, GitHub Research & Decisions (`.specs/decisions.md`)
 
 1. Interview the user in chat (use the agent’s question tool for discrete choices, concise questions for open-ended scope) covering:
    - Core goal, target users, and non-goals
@@ -34,13 +32,13 @@ Follow these five gated phases in order. Never skip a user-approval gate.
 3. For every critical architectural, library, database, auth, or UI choice:
    - Present 2–3 concrete options with **Tradeoffs** and a **Recommendation** informed by the research above.
    - Wait for the user to decide in chat.
-4. Record each accepted choice in `.groot/decisions.md` as an `ADR-NNN` entry (see [templates.md](./references/templates.md)).
-5. **Gate:** Confirm `.groot/decisions.md` with the user before decomposing into specs.
+4. Record each accepted choice in `.specs/decisions.md` as an `ADR-NNN` entry (see [templates.md](./references/templates.md)).
+5. **Gate:** Confirm `.specs/decisions.md` with the user before decomposing into specs.
 
 ## Phase 2: Agile Vertical-Slice Decomposition & Per-Spec Docs
 
 1. **Split into Vertical Slices (DDD Bounded Contexts + Walking Skeleton):**
-   - Divide the system into cohesive, end-to-end testable specs under `.groot/specs/<kebab-case-feature>/` (each spec owns its data, logic, and interface).
+   - Divide the system into cohesive, end-to-end testable specs under `.specs/<kebab-case-feature>/` (each spec owns its data, logic, and interface).
    - Order specs as **Agile increments**: Spec 1 is a thin "walking skeleton" the user can run and test immediately; subsequent specs add independent vertical slices.
    - Define shared interfaces/contracts between specs and get user approval on the split.
 2. For the current increment's spec, generate three documents with a stop gate after each:
@@ -55,7 +53,7 @@ Build one spec increment at a time (or parallel independent specs via subagents 
 1. **Git Setup:** Create a feature branch (`feature/<spec>`) or `git worktree` for isolated work. Keep commits **meaningful and atomic** (one logical unit per conventional commit—avoid noisy per-file micro-commits).
 2. **Coding Discipline (`ponytail`):** Use `ponytail` if installed. In all cases apply these rules—smallest complete change, reuse repo helpers/stdlib/installed deps, no speculative abstractions, keep validation at trust boundaries, security, and accessibility intact.
 3. **Sub-Phase A — Red (Create Tests):** Write unit, property-based (if applicable), and integration tests from `requirements.md` and `design.md`. Run tests and verify they fail initially.
-4. **Sub-Phase B — Green (Implement Code):** Write minimal code to pass tests, check off `[x]` in `tasks.md`, commit meaningful units, and append any new architectural decisions to `.groot/decisions.md`.
+4. **Sub-Phase B — Green (Implement Code):** Write minimal code to pass tests, check off `[x]` in `tasks.md`, commit meaningful units, and append any new architectural decisions to `.specs/decisions.md`.
 5. **Sub-Phase C — Refactor:** Present 5 options using the question tool or chat: (1) Performance Optimization, (2) Code Structure, (3) Design Patterns, (4) Security Hardening, (5) Keep As-Is. Apply the chosen option while keeping tests green.
 6. **Increment Demo Gate:** Present how to run/test this working increment to the user before moving to the next spec or merging.
 

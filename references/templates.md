@@ -5,18 +5,18 @@
 ```markdown
 # Project Agent Guidelines
 
-## Source of Truth (`.groot/` & `DESIGN.md`)
+## Source of Truth (`.specs/` & `DESIGN.md`)
 Before exploring the codebase or editing any file:
-1. Read `.groot/decisions.md` for accepted architecture, library, and security decisions.
+1. Read `.specs/decisions.md` for accepted architecture, library, and security decisions.
 2. Read `DESIGN.md` at the repo root (if present) for visual tokens, typography, spacing, and UI guardrails.
-3. Read the relevant `.groot/specs/<feature>/` (`requirements.md`, `design.md`, `tasks.md`) for the area you are touching.
-4. Do NOT contradict an `Accepted` ADR in `.groot/decisions.md`, violate `DESIGN.md`, or alter a spec contract without explicit user approval.
-5. When you make a new architectural or library decision, append a new `ADR-NNN` entry to `.groot/decisions.md`.
+3. Read the relevant `.specs/<feature>/` (`requirements.md`, `design.md`, `tasks.md`) for the area you are touching.
+4. Do NOT contradict an `Accepted` ADR in `.specs/decisions.md`, violate `DESIGN.md`, or alter a spec contract without explicit user approval.
+5. When you make a new architectural or library decision, append a new `ADR-NNN` entry to `.specs/decisions.md`.
 ```
 
 ---
 
-## 2. `.groot/decisions.md` (ADR Format)
+## 2. `.specs/decisions.md` (ADR Format)
 
 ```markdown
 # Architecture & Design Decisions
@@ -36,7 +36,7 @@ Before exploring the codebase or editing any file:
 
 ---
 
-## 3. `.groot/specs/<feature>/requirements.md`
+## 3. `.specs/<feature>/requirements.md`
 
 ### EARS Patterns (use exactly one per criterion)
 1. **Ubiquitous:** `THE <System> SHALL <response>`
@@ -73,13 +73,13 @@ Before exploring the codebase or editing any file:
 
 ---
 
-## 4. `.groot/specs/<feature>/design.md`
+## 4. `.specs/<feature>/design.md`
 
 ````markdown
 # Design: <Feature Name>
 
 ## Overview
-<Summary of technical approach and alignment with .groot/decisions.md>
+<Summary of technical approach and alignment with .specs/decisions.md>
 
 ## Architecture
 ```mermaid
@@ -108,7 +108,7 @@ flowchart LR
 
 ---
 
-## 5. `.groot/specs/<feature>/tasks.md`
+## 5. `.specs/<feature>/tasks.md`
 
 ```markdown
 # Tasks: <Feature Name>
