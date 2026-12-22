@@ -1,20 +1,38 @@
 # spec-driven
 
-A Codex skill that turns a feature request into a sequence of small, testable changes. You approve the decisions, requirements, design and task list before implementation starts. The next session can pick up from Markdown files in your project.
+This skill turns a feature request into a sequence of small, testable changes. You approve the decisions, requirements, design and task list before implementation starts. The next session can pick up from Markdown files in your project.
 
 ## Install
 
-Clone the skill into your personal skills directory, then start a new Codex session in the project you want to work on.
+Run this in your project and follow the prompts. The CLI may select your current agent automatically.
 
 ```sh
-git clone https://github.com/mrismail-m/spec-driven.git ~/.agents/skills/spec-driven
+npx skills add mrismail-m/spec-driven
 ```
 
-To update, run `git -C ~/.agents/skills/spec-driven pull --ff-only`.
+To choose specific agents, pass their IDs after `--agent`. For example, to share the skill across three agents in one project, run
+
+```sh
+npx skills add mrismail-m/spec-driven --agent codex claude-code cursor
+```
+
+| Coding agent | CLI identifier |
+| --- | --- |
+| Codex | `codex` |
+| Claude Code | `claude-code` |
+| Cursor | `cursor` |
+| GitHub Copilot | `github-copilot` |
+| Gemini CLI | `gemini-cli` |
+| Antigravity | `antigravity` |
+| OpenCode | `opencode` |
+| Windsurf | `windsurf` |
+| Cline | `cline` |
+
+Add `--global` to install for your user across projects. See the [skills CLI documentation](https://skills.sh/docs/cli) for other options.
 
 ## Try it
 
-> $spec-driven Add CSV export to the orders page. Start with the current filters and visible columns. Keep scheduled exports out of scope.
+> Use the spec-driven skill to add CSV export to the orders page. Start with the current filters and visible columns. Keep scheduled exports out of scope.
 
 Expect questions about who can export orders and which fields they can see. Once you agree on the scope, the skill records the decisions and proposes a first slice you can run. For example, the first slice might export one filtered page. A later slice could handle all matching pages.
 

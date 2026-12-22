@@ -24,7 +24,7 @@ Follow these five gated phases in order. Never skip a user-approval gate.
 
 ## Phase 1: Discovery, GitHub Research & Decisions (`.groot/decisions.md`)
 
-1. Interview the user in chat (`request_user_input_async` for discrete choices, concise questions for open-ended scope) covering:
+1. Interview the user in chat (use the agent’s question tool for discrete choices, concise questions for open-ended scope) covering:
    - Core goal, target users, and non-goals
    - Constraints (timeline, hosting, existing stack, security/compliance)
 2. **GitHub & Web Reference Research:**
@@ -50,20 +50,20 @@ Follow these five gated phases in order. Never skip a user-approval gate.
 
 ## Phase 3: Agile TDD Work Phase (After User Consent)
 
-Build one spec increment at a time (or parallel independent specs via Codex collaboration subagents with disjoint git worktrees) so the user can see and test working software after each increment:
+Build one spec increment at a time (or parallel independent specs via subagents when available with disjoint git worktrees) so the user can see and test working software after each increment:
 
 1. **Git Setup:** Create a feature branch (`feature/<spec>`) or `git worktree` for isolated work. Keep commits **meaningful and atomic** (one logical unit per conventional commit—avoid noisy per-file micro-commits).
 2. **Coding Discipline (`ponytail`):** Use `ponytail` if installed. In all cases apply these rules—smallest complete change, reuse repo helpers/stdlib/installed deps, no speculative abstractions, keep validation at trust boundaries, security, and accessibility intact.
 3. **Sub-Phase A — Red (Create Tests):** Write unit, property-based (if applicable), and integration tests from `requirements.md` and `design.md`. Run tests and verify they fail initially.
 4. **Sub-Phase B — Green (Implement Code):** Write minimal code to pass tests, check off `[x]` in `tasks.md`, commit meaningful units, and append any new architectural decisions to `.groot/decisions.md`.
-5. **Sub-Phase C — Refactor:** Present 5 options via `request_user_input_async`: (1) Performance Optimization, (2) Code Structure, (3) Design Patterns, (4) Security Hardening, (5) Keep As-Is. Apply the chosen option while keeping tests green.
+5. **Sub-Phase C — Refactor:** Present 5 options using the question tool or chat: (1) Performance Optimization, (2) Code Structure, (3) Design Patterns, (4) Security Hardening, (5) Keep As-Is. Apply the chosen option while keeping tests green.
 6. **Increment Demo Gate:** Present how to run/test this working increment to the user before moving to the next spec or merging.
 
 ## Phase 4: Two-Batch Audit & Fix Review
 
 After an increment passes tests, run two sequential batches using [review-and-ui.md](./references/review-and-ui.md):
 
-1. **Batch 1 — Parallel Auditors (Codex collaboration subagents):**
+1. **Batch 1 — Parallel Auditors (subagents when available):**
    - **API Security Auditor** (`roadmap.sh/api-security-best-practices`)
    - **Backend Performance Auditor** (`roadmap.sh/backend-performance-best-practices`)
    - **Frontend Performance Auditor** (`roadmap.sh/frontend-performance-best-practices`) *(if frontend exists)*

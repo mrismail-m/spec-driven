@@ -1,6 +1,6 @@
 # Review & UI/UX Subagent Reference
 
-## Batch 1: Parallel Auditors (Codex collaboration subagents)
+## Batch 1: Parallel Auditors (subagents when available)
 
 Each auditor reads `.groot/decisions.md`, the active `.groot/specs/<feature>/` docs, and modified files, returning:
 `**[Severity: Critical|High|Medium|Low]** | File:Line | Rule Violated | Issue | Concrete Fix`
